@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "RemoteChrome",
+  "version": "1.0.0",
+  "description": "Control any Chrome tab remotely from your phone or laptop.",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "scripting",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "RemoteChrome"
+  }
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>RemoteChrome</title>
+<style>
+  :root {
+    --accent: #00d4ff;
+    --bg: #0b1120;
+    --card: #111b30;
+    --text: #eef2f7;
+    --gray: #7b8fa3;
+    --red: #ff4757;
+    --green: #00e676;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    width: 320px;
+    padding: 16px;
+  }
+  h1 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+  label {
+    display: block;
+    font-size: 11px;
+    color: var(--gray);
+    margin: 8px 0 4px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  input {
+    width: 100%;
+    padding: 8px 10px;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 12px;
+    font-family: 'Consolas', monospace;
+  }
+  input:focus { outline: 1px solid var(--accent); }
+  .row { display: flex; gap: 6px; }
+  .row input { flex: 1; }
+  button {
+    width: 100%;
+    padding: 10px;
+    background: var(--accent);
+    border: none;
+    border-radius: 6px;
+    color: var(--bg);
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    margin-top: 12px;
+  }
+  button:hover { filter: brightness(1.1); }
+  button.stop { background: var(--red); color: white; }
+  button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  .status {
+    margin-top: 12px;
+    padding: 8px 10px;
+    background: var(--card);
+    border-left: 3px solid var(--gray);
+    border-radius: 4px;
+    font-size: 11px;
+    color: var(--gray);
+  }
+  .status.active { border-color: var(--green); color: var(--green); }
+  .hint {
+    font-size: 10px;
+    color: var(--gray);
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+  .hint a { color: var(--accent); }
+</style>
+</head>
+<body>
+  <h1>REMOTECHROME</h1>
+
+  <label>Firebase Database URL</label>
+  <input id="firebaseUrl" placeholder="https://xxx-default-rtdb.firebaseio.com" />
+  <div class="hint">From Firebase console → Realtime Database.</div>
+
+  <label>Session ID (shared secret)</label>
+  <div class="row">
+    <input id="sessionId" placeholder="your-random-session-id" />
+    <button id="genBtn" class="secondary" style="flex:0 0 auto; width:auto; padding:8px 10px; margin-top:0; font-size:11px;">NEW</button>
+  </div>
+  <div class="hint">Use the same ID on your phone/laptop remote page.</div>
+
+  <button id="saveBtn" class="secondary">Save Credentials</button>
+  <button id="startBtn">Start Session on Current Tab</button>
+  <button id="stopBtn" class="stop" style="display:none;">Stop Session</button>
+
+  <div id="status" class="status">Not connected.</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

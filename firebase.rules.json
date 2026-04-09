@@ -1,0 +1,11 @@
+{
+  "rules": {
+    "sessions": {
+      "$sessionId": {
+        ".read": true,
+        ".write": true,
+        ".validate": "$sessionId.length >= 12"
+      }
+    }
+  }
+}

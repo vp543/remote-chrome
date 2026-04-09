@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b1120">
+<title>RemoteChrome</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- SETUP PANEL -->
+  <section id="setup" class="panel">
+    <h1>RemoteChrome</h1>
+    <p class="sub">Connect to your desktop Chrome session.</p>
+    <label>Firebase Database URL</label>
+    <input id="firebaseUrl" placeholder="https://xxx-default-rtdb.firebaseio.com">
+    <label>Session ID</label>
+    <input id="sessionId" placeholder="same id from extension popup">
+    <button id="connectBtn">Connect</button>
+    <p class="hint">Credentials are stored only in this browser (localStorage).</p>
+  </section>
+
+  <!-- CONTROL PANEL -->
+  <section id="control" class="panel" hidden>
+    <div class="topbar">
+      <div class="session"><span class="dot"></span><span id="sessionLabel"></span></div>
+      <button id="disconnectBtn" class="icon">&times;</button>
+    </div>
+
+    <div class="urlrow">
+      <input id="urlInput" placeholder="https://…" />
+      <button id="goBtn">Go</button>
+    </div>
+
+    <div class="row3">
+      <button id="backBtn">&larr;</button>
+      <button id="fwdBtn">&rarr;</button>
+      <button id="reloadBtn">&#8635;</button>
+    </div>
+
+    <div class="viewwrap">
+      <img id="screen" alt="Tap to click. Refresh to update."/>
+      <div id="screenPlaceholder" class="placeholder">Tap "Refresh View" to load a screenshot. Tap any point on the screenshot to click that spot in Chrome.</div>
+    </div>
+
+    <div class="row3">
+      <button id="refreshBtn">Refresh View</button>
+      <button id="scrollUpBtn">&#9650; Scroll</button>
+      <button id="scrollDnBtn">Scroll &#9660;</button>
+    </div>
+
+    <div class="typerow">
+      <input id="typeInput" placeholder="Type into focused field…" />
+      <button id="typeBtn">Send</button>
+    </div>
+
+    <div class="row3">
+      <button id="enterBtn">Enter</button>
+      <button id="tabKeyBtn">Tab</button>
+      <button id="escBtn">Esc</button>
+    </div>
+
+    <div class="row3">
+      <button id="tabsBtn">List Tabs</button>
+      <button id="newTabBtn">New Tab</button>
+      <button id="closeTabBtn">Close Tab</button>
+    </div>
+
+    <div id="log" class="log"></div>
+  </section>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
