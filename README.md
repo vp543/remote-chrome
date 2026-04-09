@@ -33,10 +33,10 @@ Control any Chrome tab remotely from your phone or laptop. Built as a private si
 ### Step 1 — Create a Firebase project
 
 1. Go to https://console.firebase.google.com
-2. Click **Add project**. Name it whatever (e.g. `remote-chrome-patel`). Skip Google Analytics.
+2. Click **Add project**. Name it whatever (e.g. `remote-chrome-yourname`). Skip Google Analytics.
 3. In the left sidebar click **Build → Realtime Database**.
 4. Click **Create Database**. Pick a location. Choose **Start in test mode** (we'll lock it down in step 3).
-5. Copy the database URL at the top — it looks like `https://remote-chrome-patel-default-rtdb.firebaseio.com/`. Save it — you'll paste it in the extension popup and remote page.
+5. Copy the database URL at the top — it looks like `https://remote-chrome-yourname-default-rtdb.firebaseio.com/`. Save it — you'll paste it in the extension popup and remote page.
 
 ### Step 2 — Install the Chrome extension
 
